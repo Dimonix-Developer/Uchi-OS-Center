@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#f5f6ff;background:radial-gradient(circle at 12% 8%,#273b70 0,transparent 35%),radial-gradient(circle at 90% 80%,#30265c 0,transparent 35%),#0c1020}
 header{padding:20px 7%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid #ffffff18;background:#11172acc;backdrop-filter:blur(16px)}
 .logo{font-size:22px;font-weight:800}.logo span{color:#91a3ff}a{color:#c5ceff;text-decoration:none}
-main{width:min(1050px,90%);margin:56px auto}.hero{text-align:center;margin-bottom:48px}
+main{width:min(1050px,90%);margin:56px auto}.hero{text-align:center;margin-bottom:38px}
 .tag{display:inline-block;padding:8px 14px;border-radius:30px;background:#7588ff25;color:#b9c5ff;font-size:12px;letter-spacing:.5px}
 h1{font-size:clamp(35px,7vw,58px);margin:20px 0 12px}.hero p{color:#aab1c9;line-height:1.7;max-width:650px;margin:auto}
 h2{font-size:22px;margin:0 0 18px}.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
@@ -17,23 +17,83 @@ h2{font-size:22px;margin:0 0 18px}.versions{display:grid;grid-template-columns:r
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .status{font-size:11px;font-weight:bold;letter-spacing:.4px;padding:7px 10px;border-radius:30px;background:#315c493d;color:#8ee4b5}
 .status.old{background:#7588ff20;color:#b9c5ff}.version{font-size:29px;font-weight:bold;margin:17px 0 10px}
-.muted{color:#aab1c9;line-height:1.65;min-height:78px}.details{color:#8792af;font-size:12px;margin:14px 0}
-.button{display:inline-block;margin-top:8px;padding:13px 18px;border-radius:12px;background:#7588ff;color:white;font-weight:bold}.button:hover{background:#6478ef}
+.muted{color:#aab1c9;line-height:1.65;min-height:65px}.details{color:#8792af;font-size:12px;margin:14px 0}
+.button{display:inline-block;margin-top:8px;padding:13px 18px;border:0;border-radius:12px;background:#7588ff;color:white;font-weight:bold;font-size:15px;cursor:pointer}.button:hover{background:#6478ef}
 .info{margin-top:30px;padding:20px;border-radius:16px;background:#7588ff12;border:1px solid #7588ff35;color:#b9c5ff;line-height:1.65}
-footer{text-align:center;color:#77809d;padding:28px 15px;border-top:1px solid #ffffff18;font-size:13px}
-@media(max-width:600px){main{margin:38px auto}header{padding:18px 5%}.card{padding:20px}}
+.selector{margin:0 0 34px;padding:24px;border:1px solid #8da0ff55;border-radius:22px;background:linear-gradient(145deg,#202c50ee,#171e34f2);box-shadow:0 18px 55px #0004}
+.selector p{color:#aab1c9;line-height:1.6;margin:0 0 18px}.select-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;color:#cbd2f2;font-size:13px;font-weight:bold;margin-bottom:8px}
+select{width:100%;padding:14px;border-radius:12px;border:1px solid #ffffff2b;background:#10172b;color:#fff;font-size:16px;outline:none}
+select:focus{border-color:#91a3ff}.launch-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+#selectionInfo{color:#b9c5ff;font-size:13px}
+@media(max-width:600px){main{margin:38px auto}header{padding:18px 5%}.card,.selector{padding:20px}.select-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header><div class="logo">Uchi OS <span>Center</span></div><a href="https://github.com/Dimonix-Developer/Uchi-OS">Основной проект ↗</a></header>
 <main>
-<section class="hero"><span class="tag">ОФИЦИАЛЬНЫЙ ЦЕНТР ВЕРСИЙ</span><h1>Выбери свою Uchi OS</h1><p>Запускай последнюю версию или возвращайся к предыдущим выпускам. Каждая версия хранится отдельно, поэтому новые обновления не заменяют старые.</p></section>
+<section class="hero"><span class="tag">ОФИЦИАЛЬНЫЙ ЦЕНТР ВЕРСИЙ</span><h1>Выбери свою Uchi OS</h1><p>Выбирай линейку системы, затем конкретный выпуск. Центр версий работает отдельно от настроек самой Uchi OS.</p></section>
+
+<section class="selector">
+<h2>Выбор версии</h2>
+<p>Сначала выбери линейку версии. После этого появится список конкретных выпусков, например 1.5.4.</p>
+<div class="select-row">
+<div><label for="versionFamily">Линейка версии</label><select id="versionFamily"><option value="">Выбери линейку…</option><option value="1.5">Версия 1.5.</option><option value="0.9">Версия 0.9.</option></select></div>
+<div><label for="exactVersion">Конкретная версия</label><select id="exactVersion" disabled><option value="">Сначала выбери линейку</option></select></div>
+</div>
+<div class="launch-row"><button class="button" id="launchVersion" type="button" disabled>Открыть выбранную версию</button><span id="selectionInfo">Версия ещё не выбрана</span></div>
+</section>
+
 <h2>Доступные версии</h2>
 <section class="versions">
-<article class="card"><div class="top"><span class="status">● ПОСЛЕДНЯЯ ВЕРСИЯ</span></div><div class="version">Uchi OS 1.5.4</div><p class="muted">Автоматическое обновление при запуске, восстановление кэша и улучшенная работа центра обновлений.</p><div class="details">Релиз: 2 декабря 2026 · Сборка 1.5.4</div><a class="button" href="https://dimonix-developer.github.io/Uchi-OS/versions/1.5.4/" target="_blank" rel="noopener">Запустить 1.5.4</a></article>
-<article class="card"><div class="top"><span class="status old">АРХИВНАЯ ВЕРСИЯ</span></div><div class="version">Uchi OS 0.9.0</div><p class="muted">Ранний выпуск Uchi OS с базовым рабочим столом, приложениями и первым центром обновлений.</p><div class="details">Архивный выпуск · Сохранён отдельно</div><a class="button" href="https://dimonix-developer.github.io/Uchi-OS/versions/0.9.0/" target="_blank" rel="noopener">Запустить 0.9.0</a></article>
+<article class="card"><div class="top"><span class="status">● ПОСЛЕДНЯЯ ВЕРСИЯ</span></div><div class="version">Uchi OS 1.5.5 Beta</div><p class="muted">Бета-выпуск с обновлённым интерфейсом. Возможны задержки, подтормаживания и ошибки.</p><div class="details">Линейка 1.5. · Текущая версия</div><a class="button" href="https://dimonix-developer.github.io/Uchi-OS/" target="_blank" rel="noopener">Запустить 1.5.5 Beta</a></article>
+<article class="card"><div class="top"><span class="status old">АРХИВНАЯ ВЕРСИЯ</span></div><div class="version">Uchi OS 1.5.4</div><p class="muted">Предыдущий выпуск линейки 1.5. Сохранён отдельно для возврата.</p><div class="details">Линейка 1.5. · Архивный выпуск</div><a class="button" href="https://dimonix-developer.github.io/Uchi-OS/versions/1.5.4/" target="_blank" rel="noopener">Запустить 1.5.4</a></article>
+<article class="card"><div class="top"><span class="status old">АРХИВНАЯ ВЕРСИЯ</span></div><div class="version">Uchi OS 0.9.0</div><p class="muted">Ранний выпуск Uchi OS с базовым рабочим столом и приложениями.</p><div class="details">Линейка 0.9. · Архивный выпуск</div><a class="button" href="https://dimonix-developer.github.io/Uchi-OS/versions/0.9.0/" target="_blank" rel="noopener">Запустить 0.9.0</a></article>
 </section>
-<section class="info"><strong>Как это работает?</strong><br>Нажми «Запустить» у нужной версии. Она откроется отдельно и не заменит текущую систему. Можно вернуться сюда и выбрать другой выпуск в любое время.</section>
+<section class="info"><strong>Как это работает?</strong><br>Выбор версии здесь меняет только переход в выбранную сборку Uchi OS. Сам Центр Uchi OS не изменяет файлы или настройки установленной системы.</section>
 </main>
-<footer>Uchi OS Center © 2026 · Архив версий системы</footer>
-</body></html>
+<footer>Uchi OS Center © 2026 · Центр выбора и архива версий</footer>
+<script>
+(function(){
+const versions={
+ "1.5":[
+  {label:"1.5.5 Beta",url:"https://dimonix-developer.github.io/Uchi-OS/"},
+  {label:"1.5.4",url:"https://dimonix-developer.github.io/Uchi-OS/versions/1.5.4/"}
+ ],
+ "0.9":[
+  {label:"0.9.0",url:"https://dimonix-developer.github.io/Uchi-OS/versions/0.9.0/"}
+ ]
+};
+const family=document.getElementById("versionFamily");
+const exact=document.getElementById("exactVersion");
+const launch=document.getElementById("launchVersion");
+const info=document.getElementById("selectionInfo");
+let selectedUrl="";
+family.addEventListener("change",function(){
+ exact.innerHTML="";
+ selectedUrl="";
+ launch.disabled=true;
+ const items=versions[family.value]||[];
+ if(!items.length){
+  exact.disabled=true;
+  exact.add(new Option("Сначала выбери линейку",""));
+  info.textContent="Версия ещё не выбрана";
+  return;
+ }
+ exact.disabled=false;
+ exact.add(new Option("Выбери выпуск…",""));
+ items.forEach(item=>exact.add(new Option(item.label,item.url)));
+ info.textContent="Теперь выбери конкретную версию";
+});
+exact.addEventListener("change",function(){
+ selectedUrl=exact.value;
+ launch.disabled=!selectedUrl;
+ info.textContent=selectedUrl?"Выбрано: "+exact.options[exact.selectedIndex].text:"Конкретная версия не выбрана";
+});
+launch.addEventListener("click",function(){
+ if(selectedUrl) window.location.href=selectedUrl;
+});
+})();
+</script>
+</body>
+</html>
