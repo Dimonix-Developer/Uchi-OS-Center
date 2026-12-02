@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uchi OS Center</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #f5f6ff;
+      background: #0c1020;
+    }
+    header {
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #252b43;
+      background: #11172a;
+    }
+    .logo { font-size: 23px; font-weight: bold; }
+    .logo span { color: #8294ff; }
+    header a { color: #aebaff; text-decoration: none; }
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: 65px 22px;
+    }
+    .hero { text-align: center; margin-bottom: 55px; }
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 30px;
+      background: #20294b;
+      color: #aebaff;
+      font-size: 13px;
+    }
+    h1 { font-size: clamp(36px, 7vw, 58px); margin: 20px 0 12px; }
+    .hero p { color: #aab1c9; line-height: 1.6; }
+    h2 { margin-bottom: 20px; }
+    .versions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #171e34;
+      border: 1px solid #303957;
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .version {
+      font-size: 29px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+    .muted { color: #aab1c9; line-height: 1.6; }
+    .status {
+      color: #8fa2ff;
+      font-size: 13px;
+    }
+    .button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 13px 18px;
+      border-radius: 11px;
+      background: #7588ff;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .button:hover { background: #6478ef; }
+    .info {
+      margin-top: 35px;
+      padding: 20px;
+      border-radius: 15px;
+      background: #141b30;
+      color: #aab1c9;
+      line-height: 1.6;
+    }
+    footer {
+      text-align: center;
+      padding: 28px;
+      color: #77809d;
+      border-top: 1px solid #252b43;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Uchi OS <span>Center</span></div>
+    <a href="https://github.com/Dimonix-Developer/Uchi-OS">Основной проект</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="tag">Официальный центр версий</div>
+      <h1>Uchi OS Center</h1>
+      <p>Версии системы, архив выпусков и обновления — всё в одном месте.</p>
+    </section>
+
+    <h2>Доступные версии</h2>
+
+    <section class="versions">
+      <article class="card">
+        <div class="status">● ТЕКУЩАЯ ВЕРСИЯ</div>
+        <div class="version">Uchi OS 0.9.0</div>
+        <p class="muted">
+          First Foundation. Полное обновление интерфейса,
+          рабочий стол, приложения и центр обновлений.
+        </p>
+        <a class="button"
+           href="https://dimonix-developer.github.io/Uchi-OS/versions/0.9.0/">
+          Запустить версию
+        </a>
+      </article>
+    </section>
+
+    <section class="info">
+      <strong>О центре Uchi OS</strong>
+      <p>
+        Здесь будут появляться новые версии Uchi OS,
+        а предыдущие выпуски будут сохраняться в архиве.
+        Выбирай нужную версию и открывай её.
+      </p>
+    </section>
+  </main>
+
+  <footer>Uchi OS Center © 2026</footer>
+</body>
+</html>
